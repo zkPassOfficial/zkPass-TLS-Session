@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- README and SECURITY.md shortened; the code is unchanged.
+
 ## 1.0.0 (2026-12-29)
 
 - `sendRequest`: one request over TLS through a zkPass proxy node. It returns the session keys

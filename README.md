@@ -25,13 +25,6 @@ Workers provide. The tests run on Node 20, 22 and 24, not in a browser or a Work
 `sendRequest` needs a task on a proxy node: `node` is `{ domain, taskId }`, the node's host name
 and the id of a task created there beforehand. This library does not create the task.
 
-The node is the
-[zkPass TLS proxy node](https://github.com/zkPassOfficial/zkPass-TLS-Proxy-Worker/tree/main/node).
-Its README describes the protocol this client speaks and how a task is created: by
-`POST /setup/connect`, signed by the task manager the node trusts. The task names the server the
-node connects to, either a fixed host or a pattern. With a pattern, the node connects to the server
-name in the ClientHello, which is `host`, and only if it matches.
-
 ```js
 import { sendRequest } from '@zkpass/tls-session'
 
