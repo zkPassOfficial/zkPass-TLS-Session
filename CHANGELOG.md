@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.0.1 (2026-12-29)
 
 - README and SECURITY.md shortened; the code is unchanged.
 

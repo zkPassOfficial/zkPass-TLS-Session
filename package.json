@@ -1,6 +1,6 @@
 {
   "name": "@zkpass/tls-session",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TLS client that reaches the server through a zkPass proxy node and returns the keys and records of the exchange; plain ESM over fetch and WebCrypto",
   "keywords": [
     "zkpass",
