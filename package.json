@@ -1,0 +1,73 @@
+{
+  "name": "@zkpass/tls-session",
+  "version": "1.0.0",
+  "description": "TLS client that reaches the server through a zkPass proxy node and returns the keys and records of the exchange; plain ESM over fetch and WebCrypto",
+  "keywords": [
+    "zkpass",
+    "zktls",
+    "tls",
+    "3p-tls",
+    "three-party-tls",
+    "webcrypto"
+  ],
+  "homepage": "https://zkpass.org",
+  "bugs": {
+    "url": "https://github.com/zkPassOfficial/zkPass-TLS-Session/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zkPassOfficial/zkPass-TLS-Session.git"
+  },
+  "license": "(Apache-2.0 AND MPL-2.0)",
+  "author": "zkPass Tech Team (https://zkpass.org)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit --strict --target es2022 --module nodenext test/types.ts",
+    "lint": "eslint --ext .js,.mjs src test scripts",
+    "test": "jest",
+    "test:entry": "node --input-type=module -e \"import { sendRequest } from '@zkpass/tls-session'\"",
+    "truststore": "node scripts/genTrustStore.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:entry",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.1.0",
+    "@noble/hashes": "^1.7.1",
+    "asn1js": "^3.0.5",
+    "pkijs": "^3.0.15"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.22.9",
+    "@babel/plugin-transform-modules-commonjs": "^7.26.3",
+    "eslint": "^8.46.0",
+    "jest": "^29.7.0",
+    "typescript": "^5.9.3"
+  },
+  "babel": {
+    "env": {
+      "test": {
+        "plugins": [
+          "@babel/plugin-transform-modules-commonjs"
+        ]
+      }
+    }
+  }
+}

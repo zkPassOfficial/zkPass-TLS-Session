@@ -1,0 +1,1 @@
+export const bytes = (...values) => Uint8Array.of(...values)

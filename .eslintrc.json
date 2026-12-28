@@ -1,0 +1,47 @@
+{
+  "env": {
+    "es2022": true,
+    "node": true,
+    "browser": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "sourceType": "module"
+  },
+  "rules": {
+    "eol-last": ["error", "never"],
+    "indent": ["error", 2, { "SwitchCase": 1 }],
+    "quotes": ["error", "single"],
+    "semi": ["error", "never"],
+    "array-bracket-spacing": ["error", "always"],
+    "no-multiple-empty-lines": ["error", { "max": 2, "maxBOF": 0, "maxEOF": 0 }],
+    "no-var": "error",
+    "no-caller": "error",
+    "no-eval": "error",
+    "no-new-func": "error"
+  },
+  "overrides": [
+    {
+      "files": ["test/**/*.js"],
+      "env": {
+        "jest": true
+      }
+    },
+    {
+      "files": ["src/tls/*.js"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{ "group": ["./tls1*/**"], "message": "Code shared by the TLS versions must not import from a version's folder." }]
+        }]
+      }
+    },
+    {
+      "files": ["src/tls/tls1*/*.js"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{ "group": ["../tls1*/**"], "message": "A TLS version must not import from another version." }]
+        }]
+      }
+    }
+  ]
+}
